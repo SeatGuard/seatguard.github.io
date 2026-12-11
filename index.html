@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SeatGuard: one-line Microsoft Marketplace licence enforcement for .NET APIs and MCP servers selling Copilot agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F3}
+a{color:#2443C9}a:hover{color:#16298A}
+pre{margin:0;white-space:pre-wrap;word-break:break-word}
+</style>
+<title>SeatGuard — licence checks for Marketplace agents</title>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111418; background: #F6F6F3; width: 100%">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #111418">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2443C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">SeatGuard</span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px">
+<a href="#how" style="color: #3A3F47; text-decoration: none">How it works</a>
+<a href="#pricing" style="color: #3A3F47; text-decoration: none">Pricing</a>
+<a href="https://github.com/SeatGuard/seatguard" style="color: #3A3F47; text-decoration: none">GitHub</a>
+<a href="https://www.nuget.org/packages/SeatGuard.Mcp" style="color: #3A3F47; text-decoration: none">NuGet</a>
+<a href="mailto:pankilb@outlook.com?subject=SeatGuard%20design%20partner" style="background: #111418; color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: 600">Talk to me</a>
+</nav>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2443C9; letter-spacing: 0.06em">.NET 8 · v0.2.0 ON NUGET · MCP C# SDK 2.2+</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em">Marketplace records who bought. SeatGuard blocks who didn't.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #3A3F47; max-width: 560px">Microsoft Marketplace tracks licences for your Copilot agent or MCP server, but enforcing them is your backend's job. SeatGuard does that check in one line of .NET.</p>
+<div style="background: #111418; color: #E8EAED; border-radius: 10px; padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 15px; display: flex; gap: 12px; align-items: center; max-width: 520px">
+<span style="color: #7C8BFF">$</span><span>dotnet add package SeatGuard.Mcp</span>
+</div>
+<p style="margin: -12px 0 0; font-size: 14px; color: #4A505A">SeatGuard.Mcp 0.2.0 · <a href="https://www.nuget.org/packages/SeatGuard.Mcp">View on NuGet</a></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://github.com/SeatGuard/seatguard" style="background: #2443C9; color: #FFFFFF; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">Read the source on GitHub</a>
+<a href="mailto:pankilb@outlook.com?subject=SeatGuard%20design%20partner" style="border: 1.5px solid #111418; color: #111418; text-decoration: none; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 16px">Become a design partner</a>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; background: #111418; border-radius: 14px; padding: 28px; color: #E8EAED; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7">
+<p style="margin: 0 0 12px; color: #8A93A3; font-size: 12px">Program.cs — REST API</p>
+<pre>builder.Services.AddSeatGuard(
+  builder.Configuration.GetSection("SeatGuard"));
+
+app.MapGet("/api/reports/export", Export)
+   .RequireAuthorization()
+   <span style="color: #7C8BFF">.RequireLicense("reports.export");</span></pre>
+<p style="margin: 24px 0 12px; color: #8A93A3; font-size: 12px">Program.cs — MCP server</p>
+<pre>builder.Services.AddMcpServer()
+  .WithHttpTransport()
+  .WithTools&lt;MyTools&gt;()
+  <span style="color: #7C8BFF">.WithSeatGuard(config.GetSection("SeatGuard:Mcp"));</span></pre>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E3E3DE; border-bottom: 1px solid #E3E3DE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A4B00">THE GAP</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.2">A customer buys 50 seats. User #51 still gets in.</h2>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3F47">Every ISV ends up hand-writing the same plumbing: read the Entra token, call Graph usageRights on behalf of the user, map plans to features, cache it, and decide what happens when Graph is down.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A3F47">Get it wrong and you either give the product away or lock out paying customers. SeatGuard is that plumbing, written once, tested, and readable line by line.</p>
+</div>
+</section>
+
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -0.01em">How it decides</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<li style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #2443C9; font-size: 14px">01</span><strong style="font-size: 16px">Read the token</strong><span style="font-size: 15px; line-height: 1.5; color: #4A505A">User oid and tenant id from Entra ID.</span></li>
+<li style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #2443C9; font-size: 14px">02</span><strong style="font-size: 16px">Check the cache</strong><span style="font-size: 15px; line-height: 1.5; color: #4A505A">Licensed: 10 min. Not licensed: 1 min, so new purchases work fast.</span></li>
+<li style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #2443C9; font-size: 14px">03</span><strong style="font-size: 16px">Ask Graph</strong><span style="font-size: 15px; line-height: 1.5; color: #4A505A">usageRights on behalf of the user, scope User.Read only.</span></li>
+<li style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #2443C9; font-size: 14px">04</span><strong style="font-size: 16px">Pick the plan</strong><span style="font-size: 15px; line-height: 1.5; color: #4A505A">Highest usable plan wins, then the feature is checked.</span></li>
+<li style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #2443C9; font-size: 14px">05</span><strong style="font-size: 16px">Survive outages</strong><span style="font-size: 15px; line-height: 1.5; color: #4A505A">Graph down? Last good answer for 24 h, or fail closed. Your call.</span></li>
+</ol>
+</section>
+
+<section style="background: #111418; color: #E8EAED">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; color: #FFFFFF">Built for the edge cases that hurt</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px; color: #FFFFFF">MCP tools per plan</strong><span style="font-size: 16px; line-height: 1.55; color: #B4BAC4">Hidden in tools/list so users never see them, refused in tools/call so nobody can force them. Hiding is UX; the call check is security.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px; color: #FFFFFF">404 is never "no licence"</strong><span style="font-size: 16px; line-height: 1.55; color: #B4BAC4">usageRights returned 404 on Graph v1.0 in live tests. SeatGuard reports that as a configuration error instead of silently denying every user.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px; color: #FFFFFF">Demo mode</strong><span style="font-size: 16px; line-height: 1.55; color: #B4BAC4">Real sign-ins, fake licences. Show a prospect every plan and state without a Partner Center offer.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px; color: #FFFFFF">Messages users can read</strong><span style="font-size: 16px; line-height: 1.55; color: #B4BAC4">Denials come back as 403 or 503 with text that is safe to show inside Copilot and Teams.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px; color: #FFFFFF">Traceable</strong><span style="font-size: 16px; line-height: 1.55; color: #B4BAC4">Every failed Graph call is logged with request-id and client-request-id for Microsoft support.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px; color: #FFFFFF">Clean core</strong><span style="font-size: 16px; line-height: 1.55; color: #B4BAC4">Decision logic has no Azure or HTTP dependencies. Graph is an adapter you can swap.</span></div>
+</div>
+</div>
+</section>
+
+<section id="pricing" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Pricing</h2>
+<p style="margin: 0 0 24px; font-size: 17px; color: #4A505A">Source-available. Free for small businesses under PolyForm Small Business 1.0.0. Yearly commercial licence for everyone else. SeatGuard never blocks your production traffic over its own licence.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><strong style="font-size: 18px">Small business</strong><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">Free</span><span style="font-size: 15px; line-height: 1.5; color: #4A505A">Under the PolyForm Small Business licence terms.</span><a href="https://github.com/SeatGuard/seatguard" style="margin-top: auto; text-align: center; border: 1.5px solid #111418; color: #111418; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 600">Get the code</a></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><strong style="font-size: 18px">Team</strong><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">$490<span style="font-size: 16px; color: #4A505A; font-weight: 500">/yr</span></span><span style="font-size: 15px; line-height: 1.5; color: #4A505A">Commercial licence for one product team.</span><a href="https://buy.polar.sh/polar_cl_L9FSC9g67mRISPcHZpuptN8zlbeTby11boUTG2NEgcz" style="margin-top: auto; text-align: center; background: #111418; color: #FFFFFF; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 600">Buy Team</a></div>
+<div style="background: #FFFFFF; border: 2px solid #2443C9; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><strong style="font-size: 18px; color: #2443C9">Business</strong><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">$1,490<span style="font-size: 16px; color: #4A505A; font-weight: 500">/yr</span></span><span style="font-size: 15px; line-height: 1.5; color: #4A505A">For ISVs selling several agents or MCP servers.</span><a href="https://buy.polar.sh/polar_cl_7RrDodcBgZ31B7wwctXxlZ8zqFxzKc6pABFl93Jfqbg" style="margin-top: auto; text-align: center; background: #2443C9; color: #FFFFFF; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 600">Buy Business</a></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><strong style="font-size: 18px">Partner</strong><span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">$2,990<span style="font-size: 16px; color: #4A505A; font-weight: 500">/yr</span></span><span style="font-size: 15px; line-height: 1.5; color: #4A505A">For consultancies shipping agents for clients.</span><a href="https://buy.polar.sh/polar_cl_V4tILE0t3oAgCCiFvsiRDdxqWPkQDcOPZDWLC4JdsAO" style="margin-top: auto; text-align: center; background: #111418; color: #FFFFFF; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 600">Buy Partner</a></div>
+</div>
+</section>
+
+<section style="background: #2443C9; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Looking for 3 design partners</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #DCE2FF">Selling a Copilot agent or MCP server on Marketplace? Get a free Partner licence for a year and hands-on help wiring it in. In return: honest feedback and a short case study.</p>
+</div>
+<a href="mailto:pankilb@outlook.com?subject=SeatGuard%20design%20partner" style="background: #FFFFFF; color: #111418; text-decoration: none; padding: 16px 26px; border-radius: 8px; font-weight: 600; font-size: 17px">Email Pankil</a>
+</div>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #4A505A">
+<span>SeatGuard · built by Pankil Bhatt · Gandhinagar, India</span>
+<span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="https://github.com/SeatGuard/seatguard">GitHub</a><a href="https://github.com/SeatGuard/seatguard/blob/main/LICENSING.md">Licensing</a><a href="https://github.com/SeatGuard/seatguard/blob/main/SECURITY.md">Security</a></span>
+</footer>
+
+</div>
+</body>
+</html>
